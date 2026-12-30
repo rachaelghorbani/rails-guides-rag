@@ -1,6 +1,6 @@
 # Rails guides RAG
 
-Ask a question about Ruby on Rails in everyday words. It finds the right sections of the official Rails guides, answers from them, and links to the ones it used. If the guides don't cover it, it's told to say so.
+Ask a question about Ruby on Rails in everyday words. It finds the right sections of the official Rails guides and the [strong_migrations](https://github.com/ankane/strong_migrations) docs, answers from them, and links to the ones it used. If they don't cover it, it's told to say so.
 
 ![A question in everyday words gets Rails words added, finds the matching sections, and gets an answer with links. A question about Stripe gets told the guides don't cover it.](docs/demo.svg)
 
@@ -19,16 +19,22 @@ Without those words, the Strong Parameters section isn't in the top 5 for this q
 | | Question only | With Rails words |
 |---|---|---|
 | Right section in the top 5, 20 questions used while improving it | 13 | 20 |
-| Right section in the top 5, 20 questions held back | 11 | 19 |
-| Right section first, all 40 | 17 | 31 to 32 |
+| Right section in the top 5, 20 questions held back | 11 | 18 to 19 |
+| Right section first, all 40 | 17 | 29 to 34 |
 
-The second row is the one that counts: those questions weren't used to choose the change. The numbers with Rails words come from three runs, and the top 5 scores were the same in each.
+The second row is the one that counts: those questions weren't used to choose the change. The numbers with Rails words come from 11 runs. They change a little, because Claude doesn't always add the same words.
+
+## Why it has a second source
+
+I asked it "how do we perform migrations with no downtime on large tables", and it could only give part of an answer. Better searching couldn't fix that, because the Rails guides don't explain it. The strong_migrations docs do, so I added them. Now it answers with adding indexes concurrently and backfilling in batches.
+
+Searching with and without the new docs gave the same scores on the 40 older questions.
 
 ## How it works
 
 ```mermaid
 flowchart LR
-    Guides[Rails guides] -->|split by heading| Pieces -->|local model| DB[(Postgres with pgvector)]
+    Guides[Rails guides and strong_migrations docs] -->|split by heading| Pieces -->|local model| DB[(Postgres with pgvector)]
     Question -->|small Claude model| Words[Question with Rails words]
     Words -->|local model| DB
     DB -->|5 closest pieces| Claude
@@ -36,13 +42,13 @@ flowchart LR
 ```
 
 - **Splitting.** `split.py` cuts each guide at its headings, and long sections between paragraphs. It knows that `#` starts a heading in Markdown but a comment in Ruby. Every piece keeps the headings above it, like `Active Record Validations > Validations > presence`.
-- **Searching.** A small open model, [bge-small-en-v1.5](https://huggingface.co/BAAI/bge-small-en-v1.5), turns each piece into numbers that stand for its meaning. It's downloaded from Hugging Face the first time, then runs on your computer. pgvector finds the pieces closest to the question. With 3,702 pieces, Postgres can compare them all in a few hundredths of a second, so there's no index to tune.
-- **Links.** `links.py` follows the same rules the guides website uses to name its sections. All 2,753 links were checked against the live site.
+- **Searching.** A small open model, [bge-small-en-v1.5](https://huggingface.co/BAAI/bge-small-en-v1.5), turns each piece into numbers that stand for its meaning. It's downloaded from Hugging Face the first time, then runs on your computer. pgvector finds the pieces closest to the question. With 3,790 pieces, Postgres can compare them all in a few hundredths of a second, so there's no index to tune.
+- **Links.** `links.py` follows the same rules the guides website uses to name its sections. All 2,753 of those links were checked against the live site. GitHub names sections differently, so the strong_migrations links follow GitHub's rules, and were checked against its page.
 - **Answering.** Claude gets the 5 pieces through the API's search result blocks, which record the paragraph behind each part of the answer. If an answer doesn't cite anything, the code doesn't show it.
 
 ## Checking the answers
 
-`evals/check_answers.py` asks the 20 held-back questions, plus 8 the guides shouldn't cover, like taking payments with Stripe. In one run:
+`evals/check_answers.py` asks the 20 held-back questions, plus 8 the guides shouldn't cover, like taking payments with Stripe. In one run, before the strong_migrations docs were added:
 
 - 19 of 20 answers cited the right section. The other one said its sections didn't show the whole answer.
 - 7 of 8 questions got "The Rails guides don't seem to cover this." The other was about Devise, which the guides do mention in an example, so it explained that example.
@@ -65,7 +71,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 
-python download.py          # gets the guides from Rails 8.1.4.1
+python download.py          # gets the Rails 8.1.4.1 guides and strong_migrations 3.0.0
 createdb rails_guides
 python index.py             # splits and stores them
 ```
@@ -82,15 +88,15 @@ python search.py "How do I run a job every night?"    # only the sections, no an
 ## Known limits
 
 - The test is small, and its questions were written for this project. They don't come from real users.
-- The search still misses one question, about making the database refuse an order for a customer that doesn't exist. Claude adds the right words, "foreign key constraints", but other sections score higher.
-- The local model reads about 512 tokens. 24 of the 3,702 pieces are longer, so the end of those can't be found.
+- The search misses one question in most runs, about making the database refuse an order for a customer that doesn't exist. Claude adds the right words, "foreign key constraints", but other sections score higher.
+- The local model reads about 512 tokens. 24 of the 3,790 pieces are longer, so the end of those can't be found.
 - Release notes are left out, because they describe old versions of Rails.
 - It doesn't remember earlier questions.
 
 ## Layout
 
 ```
-download.py    gets the Rails guides
+download.py    gets the guides and docs
 split.py       cuts them into pieces
 links.py       makes the link to each section
 index.py       stores the pieces in Postgres
@@ -101,4 +107,4 @@ evals/         the questions and the scoring
 tests/         tests with no model calls
 ```
 
-The guides belong to the Rails project and are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). They're downloaded, not stored here.
+The guides belong to the Rails project and are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The strong_migrations docs are under the MIT license. Both are downloaded, not stored here.

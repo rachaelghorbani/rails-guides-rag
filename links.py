@@ -2,6 +2,7 @@ import html
 import re
 
 GUIDES_URL = "https://guides.rubyonrails.org/v8.1"
+STRONG_MIGRATIONS_URL = "https://github.com/ankane/strong_migrations/blob/v3.0.0/README.md"
 
 
 # The guides website turns a heading into the end of its link. These two functions follow its code,
@@ -30,5 +31,14 @@ def add_id(headings, used):
     used[new_id] = headings
 
 
+# GitHub makes its links differently. When headings match, it numbers them: bad, bad-1, bad-2.
+def github_id(title, used):
+    new_id = re.sub(r"[^\w\- ]", "", title.lower()).replace(" ", "-")
+    count = used.get(new_id, 0)
+    used[new_id] = count + 1
+    return f"{new_id}-{count}" if count else new_id
+
+
 def link(guide, heading):
-    return f"{GUIDES_URL}/{guide}.html" + (f"#{heading['id']}" if "id" in heading else "")
+    page = STRONG_MIGRATIONS_URL if guide == "strong_migrations" else f"{GUIDES_URL}/{guide}.html"
+    return page + (f"#{heading['id']}" if "id" in heading else "")

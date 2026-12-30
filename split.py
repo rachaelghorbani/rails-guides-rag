@@ -1,7 +1,7 @@
 import re
 from pathlib import Path
 
-from links import add_id, link
+from links import add_id, github_id, link
 
 GUIDES_DIR = Path(__file__).parent / "data" / "guides"
 MAX_CHARS = 1200
@@ -41,7 +41,9 @@ def split_guide(text, guide):
         finish()
         headings = {depth: heading for depth, heading in headings.items() if depth < level}
         headings[level] = {"title": title.strip()}
-        if 2 <= level <= 5:
+        if guide == "strong_migrations":
+            headings[level]["id"] = github_id(title.strip(), used_ids)
+        elif 2 <= level <= 5:
             add_id([heading for depth, heading in headings.items() if depth > 1], used_ids)
 
     finish()
