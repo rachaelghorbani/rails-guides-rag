@@ -7,9 +7,9 @@ from search import search
 from translate import add_rails_words
 
 MODEL = "claude-opus-5-5"
-NOT_COVERED = "The Rails guides don't seem to cover this."
+NOT_COVERED = "The docs don't seem to cover this."
 
-PROMPT = f"""You answer questions about Ruby on Rails for a working developer, using only the sections of the official Rails guides you are given.
+PROMPT = f"""You answer questions about Ruby on Rails for a working developer, using only the sections of the Rails guides and strong_migrations docs you are given.
 Start with the answer in one sentence. Then add a short code example if a section has one that fits. Stay under 150 words.
 Use nothing you remember from elsewhere, even if you're sure it's right. If the sections answer only part of the question, answer that part and say what's missing.
 If they don't answer it, reply with exactly this and nothing else: {NOT_COVERED}

@@ -2,7 +2,7 @@
 
 Ask a question about Ruby on Rails in everyday words. It finds the right sections of the official Rails guides and the [strong_migrations](https://github.com/ankane/strong_migrations) docs, answers from them, and links to the ones it used. If they don't cover it, it's told to say so.
 
-![A question in everyday words gets Rails words added, finds the matching sections, and gets an answer with links. A question about Stripe gets told the guides don't cover it.](docs/demo.svg)
+![A question in everyday words gets Rails words added, finds the matching sections, and gets an answer with links. A question about Stripe gets told the docs don't cover it.](docs/demo.svg)
 
 *Real output. I shortened the answer and changed the timing.*
 
@@ -51,7 +51,7 @@ flowchart LR
 `evals/check_answers.py` asks the 20 held-back questions, plus 8 the guides shouldn't cover, like taking payments with Stripe. In one run, before the strong_migrations docs were added:
 
 - 19 of 20 answers cited the right section. The other one said its sections didn't show the whole answer.
-- 7 of 8 questions got "The Rails guides don't seem to cover this." The other was about Devise, which the guides do mention in an example, so it explained that example.
+- For 7 of the other 8, it said the guides don't seem to cover this. The last one was about Devise, which the guides do mention in an example, so it explained that example.
 
 This checks where an answer comes from, not whether every sentence is right.
 
