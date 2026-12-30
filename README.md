@@ -2,17 +2,9 @@
 
 Ask a question about Ruby on Rails in everyday words. It finds the right sections of the official Rails guides, answers from them, and links to the ones it used. If the guides don't cover it, it's told to say so.
 
-```
-$ python answer.py "How do I link employees to their manager in the same table?"
+![A question in everyday words gets Rails words added, finds the matching sections, and gets an answer with links. A question about Stripe gets told the guides don't cover it.](docs/demo.svg)
 
-Use a self-join: the table is joined with itself [1], so on `Employee` declare
-`has_many :subordinates` and `belongs_to :manager` ...
-
-[1] Active Record Associations > Advanced Associations > Self Joins
-    https://guides.rubyonrails.org/v8.1/association_basics.html#self-joins
-```
-
-*A real answer, shortened.*
+*Real output. I shortened the answer and changed the timing.*
 
 ## What made the search better
 
@@ -21,6 +13,8 @@ The first version searched with the question as it was typed. It did badly, beca
 So a small Claude model now adds the Rails words to the question before the search:
 
 > How do I only allow certain form fields to be saved? **(Strong parameters, permit, require, params)**
+
+Without those words, the Strong Parameters section isn't in the top 5 for this question. With them, it is.
 
 | | Question only | With Rails words |
 |---|---|---|

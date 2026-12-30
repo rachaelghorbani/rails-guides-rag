@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 890 501" width="890" height="501" role="img" aria-label="Recording: a question in everyday words gets Rails words added, finds the matching guide sections, and gets an answer with links. A question about Stripe gets told the guides don't cover it.">
+<style>text{font:14px ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;fill:#e6edf3;white-space:pre}.cap{font:600 14px -apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:#c9d1d9}.dim{fill:#8b949e}.hi{fill:#e3b341}.code{fill:#7ee787}.p{fill:#79c0ff;font-weight:700}@keyframes s0{0%,0.003%{opacity:0}0.032%,30.427%{opacity:1}30.456%,100%{opacity:0}}.s0{animation:s0 34.46s linear infinite}@keyframes o0{0%,10.113%{opacity:0}10.142%,30.427%{opacity:1}30.456%,100%{opacity:0}}.o0{animation:o0 34.46s linear infinite}@keyframes c0{0%,1.161%{transform:translateX(0);animation-timing-function:steps(71)}8.372%,100%{transform:translateX(603px)}}.c0{animation:c0 34.46s infinite}@keyframes s1{0%,31.010%{opacity:0}31.039%,75.943%{opacity:1}75.972%,100%{opacity:0}}.s1{animation:s1 34.46s linear infinite}@keyframes o1{0%,41.120%{opacity:0}41.149%,75.943%{opacity:1}75.972%,100%{opacity:0}}.o1{animation:o1 34.46s linear infinite}@keyframes c1{0%,32.168%{transform:translateX(0);animation-timing-function:steps(71)}39.379%,100%{transform:translateX(603px)}}.c1{animation:c1 34.46s infinite}@keyframes s2{0%,76.526%{opacity:0}76.555%,99.420%{opacity:1}99.449%,100%{opacity:0}}.s2{animation:s2 34.46s linear infinite}@keyframes o2{0%,84.910%{opacity:0}84.939%,99.420%{opacity:1}99.449%,100%{opacity:0}}.o2{animation:o2 34.46s linear infinite}@keyframes c2{0%,77.684%{transform:translateX(0);animation-timing-function:steps(54)}83.169%,100%{transform:translateX(459px)}}.c2{animation:c2 34.46s infinite}</style>
+<clipPath id="w"><rect width="890" height="501" rx="10"/></clipPath><g clip-path="url(#w)"><rect width="890" height="501" fill="#0d1117"/><rect width="890" height="38" fill="#161b22"/>
+<g class="s0"><text class="cap" x="445" y="25" text-anchor="middle">It adds the Rails words, then finds the closest sections</text><text x="22" y="62" xml:space="preserve"><tspan class="p">$ </tspan>python search.py &quot;How do I only allow certain form fields to be saved?&quot;</text><rect class="c0" x="39" y="47" width="860" height="20" fill="#0d1117"/></g><g class="o0"><text class="hi" x="22" y="100" xml:space="preserve">Searching for: How do I only allow certain form fields to be saved? (Strong parameters, permit,</text>
+<text class="hi" x="22" y="119" xml:space="preserve">require, params)</text>
+<text class="out" x="22" y="157" xml:space="preserve">0.75  Action View Form Helpers &gt; Building Complex Forms &gt; Permitting Parameters in the Controller</text>
+<text class="out" x="22" y="176" xml:space="preserve">0.74  Action Controller Overview &gt; Strong Parameters &gt; Examples</text>
+<text class="out" x="22" y="195" xml:space="preserve">0.73  Action Controller Overview &gt; Strong Parameters &gt; Permitting Values &gt; `permit!`</text>
+<text class="out" x="22" y="214" xml:space="preserve">0.72  Action Controller Overview &gt; Strong Parameters &gt; Permitting Values &gt; `permit`</text>
+<text class="out" x="22" y="233" xml:space="preserve">0.72  Action Controller Overview &gt; Strong Parameters</text>
+</g>
+<g class="s1"><text class="cap" x="445" y="25" text-anchor="middle">It answers from those sections and links to them</text><text x="22" y="62" xml:space="preserve"><tspan class="p">$ </tspan>python answer.py &quot;How do I only allow certain form fields to be saved?&quot;</text><rect class="c1" x="39" y="47" width="860" height="20" fill="#0d1117"/></g><g class="o1"><text class="out" x="22" y="100" xml:space="preserve">Use Strong Parameters: declare the permitted parameters in the controller before you pass them to</text>
+<text class="out" x="22" y="119" xml:space="preserve">the model [1], since if you have not called `permit` on the key, it will be filtered out. [2]</text>
+<text class="code" x="22" y="157" xml:space="preserve">  def create</text>
+<text class="code" x="22" y="176" xml:space="preserve">    @person = Person.new(person_params)</text>
+<text class="code" x="22" y="195" xml:space="preserve">    # ...</text>
+<text class="code" x="22" y="214" xml:space="preserve">  end</text>
+<text class="code" x="22" y="233" xml:space="preserve">  </text>
+<text class="code" x="22" y="252" xml:space="preserve">  private</text>
+<text class="code" x="22" y="271" xml:space="preserve">    # Using a private method to encapsulate the permitted parameters is a good</text>
+<text class="code" x="22" y="290" xml:space="preserve">    # pattern. You can use the same list for both create and update.</text>
+<text class="code" x="22" y="309" xml:space="preserve">    def person_params</text>
+<text class="code" x="22" y="328" xml:space="preserve">      params.expect(person: [:name, :age])</text>
+<text class="code" x="22" y="347" xml:space="preserve">    end</text>
+<text class="dim" x="22" y="385" xml:space="preserve">…</text>
+<text class="out" x="22" y="423" xml:space="preserve">[1] Action View Form Helpers &gt; Building Complex Forms &gt; Permitting Parameters in the Controller</text>
+<text class="dim" x="22" y="442" xml:space="preserve">    https://guides.rubyonrails.org/v8.1/form_helpers.html#permitting-parameters-in-the-controller</text>
+<text class="out" x="22" y="461" xml:space="preserve">[2] Action Controller Overview &gt; Strong Parameters &gt; Permitting Values &gt; `permit`</text>
+<text class="dim" x="22" y="480" xml:space="preserve">    https://guides.rubyonrails.org/v8.1/action_controller_overview.html#permit</text>
+</g>
+<g class="s2"><text class="cap" x="445" y="25" text-anchor="middle">It says so when the guides don&#x27;t cover it</text><text x="22" y="62" xml:space="preserve"><tspan class="p">$ </tspan>python answer.py &quot;How do I take payments with Stripe?&quot;</text><rect class="c2" x="39" y="47" width="860" height="20" fill="#0d1117"/></g><g class="o2"><text class="out" x="22" y="100" xml:space="preserve">The Rails guides don&#x27;t seem to cover this.</text>
+</g>
+</g></svg>
