@@ -48,10 +48,10 @@ flowchart LR
 
 ## Checking the answers
 
-`evals/check_answers.py` asks the 20 held-back questions, plus 8 the guides shouldn't cover, like taking payments with Stripe. In one run, before the strong_migrations docs were added:
+`evals/check_answers.py` asks the 20 held-back questions, plus 8 the docs shouldn't cover, like taking payments with Stripe. In one run:
 
-- 19 of 20 answers cited the right section. The other one said its sections didn't show the whole answer.
-- For 7 of the other 8, it said the guides don't seem to cover this. The last one was about Devise, which the guides do mention in an example, so it explained that example.
+- 19 of 20 answers cited the right section. The other one suggested a foreign key, which is right, but took it from the strong_migrations docs instead of the guide section I expected.
+- For 7 of the other 8, it said the docs don't seem to cover this. The last one was about Devise, which the guides do mention in an example, so it explained that example.
 
 This checks where an answer comes from, not whether every sentence is right.
 
@@ -89,6 +89,7 @@ python search.py "How do I run a job every night?"    # only the sections, no an
 
 - The test is small, and its questions were written for this project. They don't come from real users.
 - The search misses one question in most runs, about making the database refuse an order for a customer that doesn't exist. Claude adds the right words, "foreign key constraints", but other sections score higher.
+- It's better at how to fix a problem than how to find one. "How do I find n+1 queries" gets the sections on fixing them, but misses Verbose Query Logs, which shows the line of code behind each query.
 - The local model reads about 512 tokens. 24 of the 3,790 pieces are longer, so the end of those can't be found.
 - Release notes are left out, because they describe old versions of Rails.
 - It doesn't remember earlier questions.
